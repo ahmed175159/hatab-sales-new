@@ -1,0 +1,299 @@
+/* style.css — ALSHROUK SALES (Classic beige/brown) */
+@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap");
+
+:root {
+  --bg: #f7f3ee; /* صفحة خلفية فاتحة */
+  --panel: #ffffff; /* لوح الفاتورة */
+  --beige: #f3eadf; /* خانات بيج */
+  --brown: #8e6b4a; /* بني فاتح */
+  --muted: #937a65;
+  --gold: #d4af37;
+  --shadow: 0 10px 30px rgba(47, 35, 26, 0.06);
+  --border: rgba(0, 0, 0, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+  font-family: "Cairo", sans-serif;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: var(--bg);
+  color: var(--brown);
+  -webkit-font-smoothing: antialiased;
+}
+.page-center {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+}
+.container {
+  width: 880px;
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+/* brand */
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+.logo {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--brown);
+}
+.subtitle {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+/* toolbar */
+.toolbar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.btn {
+  border: 0;
+  padding: 8px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: transform 0.14s ease;
+}
+.btn:hover {
+  transform: translateY(-3px);
+}
+.btn.gold {
+  background: linear-gradient(90deg, #f8e8b1, var(--gold));
+  color: #3b2816;
+  box-shadow: 0 6px 18px rgba(212, 175, 55, 0.07);
+}
+.btn.ghost {
+  background: linear-gradient(90deg, #f8e8b1, var(--gold));
+  box-shadow: 0 6px 18px rgba(212, 175, 55, 0.07);
+  border: 1px solid var(--border);
+  color: var(--brown);
+}
+.btn.small-btn {
+  padding: 6px 8px;
+  font-size: 13px;
+}
+
+/* invoice area */
+.invoice {
+  display: block;
+}
+.top-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.field {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--beige);
+  min-width: 0;
+  flex: 1;
+}
+.field.small {
+  flex: 0 0 160px;
+}
+
+/* table */
+.table-wrapper {
+  border-radius: 8px;
+  overflow: auto;
+  background: transparent;
+}
+.items-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.items-table thead th {
+  background: #fff;
+  padding: 12px 8px;
+  text-align: right;
+  border-bottom: 1px solid var(--border);
+  font-weight: 700;
+}
+.items-table tbody td {
+  background: #fff;
+  padding: 12px 8px;
+  border-bottom: 1px dashed rgba(0, 0, 0, 0.04);
+}
+.items-table tbody tr:hover {
+  background: var(--beige);
+}
+.items-table input,
+.items-table select {
+  width: 100%;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  background: #fff;
+}
+
+/* bottom row and summary */
+.bottom-row {
+  display: flex;
+  gap: 18px;
+  margin-top: 14px;
+}
+.notes {
+  flex: 1;
+}
+.notes textarea {
+  width: 100%;
+  min-height: 90px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--beige);
+}
+.summary {
+  width: 320px;
+}
+.summary-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03);
+}
+.sum-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.label {
+  color: var(--muted);
+  font-size: 13px;
+}
+.value {
+  font-weight: 800;
+}
+.big {
+  font-size: 34px;
+  letter-spacing: 0.6px;
+}
+.gold {
+  color: var(--gold);
+}
+.green {
+  color: #0b7a3b;
+}
+.red {
+  color: #b03a2e;
+  font-size: 40px;
+}
+
+/* payments */
+.payments {
+  margin-top: 8px;
+}
+.payments-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.payments-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 6px;
+}
+.payments-table td {
+  padding: 8px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+}
+.payments-table input {
+  padding: 6px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: #fff;
+}
+
+/* toast */
+.toast {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  background: var(--gold);
+  color: #3b2816;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-weight: 700;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+.hidden {
+  display: none;
+}
+
+/* responsive */
+@media (max-width: 940px) {
+  .container {
+    width: 92%;
+  }
+  .bottom-row {
+    flex-direction: column;
+  }
+  .summary {
+    width: 100%;
+  }
+}
+
+/* print */
+@media print {
+  body {
+    background: #fff;
+  }
+  .toolbar {
+    display: none;
+  }
+  .no-print {
+    display: none;
+  }
+  .container {
+    box-shadow: none;
+    border: none;
+  }
+}
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  table {
+    width: 100% !important;
+    table-layout: fixed !important;
+    word-break: break-word !important;
+    border-collapse: collapse !important;
+  }
+  th,
+  td {
+    border: 1px solid #aaa !important;
+    padding: 6px !important;
+    text-align: right !important;
+  }
+  body {
+    font-family: Arial, sans-serif;
+    direction: rtl;
+    color: #2f1f13;
+    margin: 0;
+    padding: 10px;
+  }
+}

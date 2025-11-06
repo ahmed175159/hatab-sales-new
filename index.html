@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ALSHROUK SALES — فاتورة</title>
+
+    <!-- خط كلاسيكي -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- ستايل خارجي -->
+    <link rel="stylesheet" href="styles.css" />
+
+    <!-- html2pdf (اختياري لتحويل الصفحة لملف PDF عبر المتصفح) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  </head>
+  <body>
+    <main class="page-center">
+      <div class="container">
+        <div class="brand">
+          <div class="logo">ALSHROUK SALES</div>
+          <div class="subtitle">نظام إصدار ومشاركة الفواتير</div>
+        </div>
+
+        <div class="toolbar">
+          <button id="addRow" class="btn gold">➕ إضافة صنف</button>
+          <button id="clearAll" class="btn ghost">🗑️ مسح الكل</button>
+          <button id="downloadPDF" class="btn ghost">📄 تحميل PDF</button>
+          <button id="saveLocal" class="btn gold">💾 حفظ محلي</button>
+
+          <!-- <button id="downloadCSV" class="btn ghost">⬇️ CSV</button>
+          <button id="downloadJSON" class="btn ghost">⬇️ JSON</button>-->
+          <button id="shareBtn" class="btn gold">📤 مشاركة الفاتورة</button>
+          <button id="loadInvoice" class="btn gold">تعديل فاتورة</button>
+        </div>
+
+        <section id="invoiceArea" class="invoice">
+          <div class="top-controls">
+            <input id="invoiceDate" class="field" type="date" />
+            <input
+              id="ownerName"
+              class="field"
+              placeholder="اسم صاحب الفاتورة"
+            />
+            <input
+              id="receivedAmount"
+              class="field small"
+              type="number"
+              min="0"
+              step="0.01"
+              placeholder="التحصيل اليدوي"
+            />
+          </div>
+
+          <div class="table-wrapper">
+            <table
+              id="invoiceTable"
+              class="items-table"
+              aria-label="قائمة الأصناف"
+            >
+              <thead>
+                <tr>
+                  <th>رقم</th>
+                  <th>تاريخ</th>
+                  <th>اسم الصنف</th>
+                  <th>الكمية</th>
+                  <th>الوحدة</th>
+                  <th>سعر الوحدة</th>
+                  <th>الخصم</th>
+                  <th>الإجمالي</th>
+                  <th class="no-print">حذف</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <div class="bottom-row">
+            <div class="notes">
+              <label class="small">ملاحظات</label>
+              <textarea
+                id="notes"
+                placeholder="ملحوظة تعريفية عن الفاتورة (اختياري)"
+              ></textarea>
+            </div>
+
+            <aside class="summary">
+              <div class="summary-card">
+                <div class="sum-row">
+                  <div class="label">الإجمالي</div>
+                  <div id="total" class="value big gold">0.00</div>
+                </div>
+                <div class="sum-row">
+                  <div class="label">المحصَّل</div>
+                  <div id="receivedDisplay" class="value green">0.00</div>
+                </div>
+                <div class="sum-row">
+                  <div class="label">الباقي</div>
+                  <div id="remaining" class="value red">0.00</div>
+                </div>
+
+                <div class="payments">
+                  <div class="payments-head">
+                    <div class="small">دفعات</div>
+                    <button id="addPaymentBtn" class="btn ghost small-btn">
+                      ➕
+                    </button>
+                  </div>
+                  <table id="paymentsTable" class="payments-table">
+                    <thead>
+                      <tr>
+                        <th>تاريخ</th>
+                        <th>المبلغ</th>
+                        <th class="no-print">حذف</th>
+                      </tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
